@@ -1,6 +1,5 @@
-FROM php:8.4-apache
+FROM php:8.4-fpm
 RUN docker-php-ext-install pdo_mysql
-COPY docker/app.conf /etc/apache2/conf-available/sample-app.conf
-RUN a2enconf sample-app
+WORKDIR /var/www/html
 COPY src/ /var/www/html/
-EXPOSE 80
+EXPOSE 9000

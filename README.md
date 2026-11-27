@@ -1,12 +1,14 @@
 # Sample App
 
-Minimal PHP/Apache application with MariaDB, login, registration and admin user management.
+Minimal PHP 8.4 / PHP-FPM, Nginx and MariaDB application with login, registration and admin user management.
 
-## Start
+## Start or upgrade
 
 Requires Docker Engine or Docker Desktop with Compose v2.
 
 ```sh
+git pull
+docker compose --env-file .inv down
 docker compose --env-file .inv up -d --build
 ```
 
@@ -14,36 +16,23 @@ Open http://localhost:8083. Register the first account locally: it becomes the a
 
 ## Configuration
 
-The committed .inv file contains local development defaults. Compose reads it explicitly with --env-file .inv. For private overrides, copy it to .inv.local (ignored by Git) and use --env-file .inv.local instead:
-
-```ini
-APP_PORT=8083
-DB_PASSWORD=replace_with_local_password
-DB_ROOT_PASSWORD=replace_with_local_root_password
-```
+The .inv file contains local development defaults. Compose reads it explicitly with --env-file .inv. For private overrides, copy it to .inv.local (ignored by Git) and use --env-file .inv.local instead.
 
 Set database passwords before the first startup. Changing these values later does not automatically change credentials in an existing MariaDB volume.
 
-## Apache 403 troubleshooting
-
-Run git pull from the repository and verify src/index.php exists. The bind mount must point to the actual source directory; Compose now refuses to silently create a missing directory.
-
-```sh
-docker compose --env-file .inv up -d --build --force-recreate app
-docker compose exec app ls -la /var/www/html
-docker compose logs --tail=50 app
-```
-
-If index.php exists but Apache reports permission denied, ensure the container can read the file and traverse the source directory. On Docker Desktop check the project's drive/file-sharing access. Do not delete the database volume.
-
 ## Development
 
-Edit src/index.php directly. The src directory is bind-mounted into Apache, so PHP edits need no rebuild. MariaDB data persists in the db_data named volume; the database port is not published.
+Edit src/index.php directly. Both Nginx and PHP-FPM bind-mount the same src directory, so PHP edits need no rebuild. Nginx listens on host port 8083 by default and forwards PHP requests to app:9000. MariaDB data persists in the existing db_data named volume; neither MariaDB nor PHP-FPM publishes a host port.
+
+## Troubleshooting
 
 ```sh
-docker compose logs -f
-docker compose down
+docker compose --env-file .inv ps -a
+docker compose --env-file .inv exec app ls -la /var/www/html
+docker compose --env-file .inv logs --tail=50 app nginx
 ```
+
+PHP-FPM must see a readable index.php before Nginx starts. If the mounted directory is empty, verify src/index.php exists on the host and check Docker drive/file-sharing access. A mapped Windows network drive may not be accessible to the Docker engine; switching web servers does not resolve an inaccessible bind mount. Use a local drive if necessary.
 
 Do not run docker compose down -v unless you intend to erase the database.
 

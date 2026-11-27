@@ -89,7 +89,7 @@ $notice=$_SESSION['notice'] ?? ''; unset($_SESSION['notice']);
 <p><button><?= $register?'Create account':'Sign in' ?></button></p></form>
 <a href="<?= $register?'/':'/?view=register' ?>"><?= $register?'Already registered? Sign in':'Create an account' ?></a></section>
 <?php else: ?>
-<section><h1>Sample App</h1><p>Welcome, <?=e($user['name'])?>.</p><p class="muted"><?=e($user['email'])?> · <?=e($user['role'])?> · PHP <?=e(PHP_VERSION)?> · Apache</p>
+<section><h1>Sample App</h1><p>Welcome, <?=e($user['name'])?>.</p><p class="muted"><?=e($user['email'])?> · <?=e($user['role'])?> · PHP <?=e(PHP_VERSION)?> · Nginx</p>
 <form method="post"><?=csrf()?><button name="action" value="logout">Sign out</button></form></section>
 <?php if ($user['role']==='admin'): ?>
 <section><h2>User management</h2><div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Role / status</th></tr></thead><tbody>

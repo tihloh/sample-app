@@ -1,8 +1,24 @@
 services:
-  app:
-    build: .
+  nginx:
+    image: nginx:stable-alpine
     ports:
       - "${APP_PORT:-8083}:80"
+    volumes:
+      - type: bind
+        source: ./src
+        target: /var/www/html
+        read_only: true
+        bind:
+          create_host_path: false
+    configs:
+      - source: nginx_conf
+        target: /etc/nginx/conf.d/default.conf
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+  app:
+    build: .
     volumes:
       - type: bind
         source: ./src
@@ -17,6 +33,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -r /var/www/html/index.php && php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
     restart: unless-stopped
   db:
     image: mariadb:11.4
@@ -35,3 +56,6 @@ services:
     restart: unless-stopped
 volumes:
   db_data:
+configs:
+  nginx_conf:
+    file: ./docker/nginx.conf
