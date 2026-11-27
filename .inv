@@ -1,0 +1,4 @@
+# Local development defaults only. Do not commit real credentials.
+APP_PORT=8083
+DB_PASSWORD=local_dev_password
+DB_ROOT_PASSWORD=local_dev_root_password

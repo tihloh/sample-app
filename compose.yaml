@@ -4,7 +4,11 @@ services:
     ports:
       - "${APP_PORT:-8083}:80"
     volumes:
-      - ./src:/var/www/html
+      - type: bind
+        source: ./src
+        target: /var/www/html
+        bind:
+          create_host_path: false
     environment:
       DB_HOST: db
       DB_NAME: sample_app

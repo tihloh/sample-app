@@ -1,3 +1,5 @@
 .git
 .env
+.inv
+.inv.local
 README.md
