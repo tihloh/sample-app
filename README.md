@@ -13,7 +13,7 @@ A minimal PHP and Apache web application running in Docker.
 docker compose up -d --build
 ```
 
-Open http://localhost:8080 in a browser.
+Open http://localhost:8083 in a browser.
 
 To change the host port, create a local `.env` file with `APP_PORT=8081`.
 
