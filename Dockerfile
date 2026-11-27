@@ -1,3 +1,3 @@
 FROM php:8.4-apache
-COPY index.php /var/www/html/index.php
+RUN docker-php-ext-install pdo_mysql
 EXPOSE 80
