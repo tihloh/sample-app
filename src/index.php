@@ -74,7 +74,7 @@ $register=($_GET['view'] ?? '')==='register' || field('action')==='register';
 $notice=$_SESSION['notice'] ?? ''; unset($_SESSION['notice']);
 ?>
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sample App</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sample App Title</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#182230;font:15px/1.5 system-ui,sans-serif}main{max-width:900px;margin:40px auto;padding:20px}section{background:white;border:1px solid #dce2ea;border-radius:12px;padding:24px;margin-bottom:16px}.auth{max-width:420px;margin:auto}h1,h2{margin-top:0}label{display:block;margin:12px 0 4px}input,select,button{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px}input:not([type=hidden]){width:100%}button{background:#2454a5;color:white;cursor:pointer}a{color:#2454a5}.error{color:#a21d26}.notice{color:#167044}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #e5e7eb} .scroll{overflow-x:auto}.inline{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.muted{color:#526174}
 </style></head><body><main>
